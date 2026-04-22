@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FFD1DC;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* SILKY FLOAT FOR BOX */
+        @keyframes silkyFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(0.8deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .container {
+            /* MADE SMALLER FOR PHONE VIEW */
+            width: 80%; 
+            max-width: 380px; 
+            padding: 35px 25px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+            z-index: 10;
+            
+            /* START HIDDEN FOR SLOW APPEARANCE */
+            opacity: 0;
+            filter: blur(20px);
+            
+            transition: opacity 5s ease-in-out, filter 5s ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+        }
+
+        .magical-appear {
+            opacity: 1 !important;
+            filter: blur(0px) !important;
+            animation: silkyFloat 5s infinite ease-in-out; 
+        }
+
+        .sparkle-out {
+            opacity: 0 !important;
+            filter: blur(30px) brightness(2.5);
+            transform: translateY(-20px) !important; 
+            pointer-events: none;
+        }
+
+        /* HEART STORM */
+        .flying-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.9);
+            pointer-events: none;
+            z-index: 5;
+            animation: heartFly 10s linear forwards;
+            filter: drop-shadow(0 0 3px white);
+        }
+
+        @keyframes heartFly {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.8; }
+            85% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* THE HEART FINALE */
+        @keyframes slowHeartbeat {
+            0% { transform: translate(-50%, -50%) scale(0.7) rotate(-45deg); }
+            50% { transform: translate(-50%, -50%) scale(0.75) rotate(-45deg); }
+            100% { transform: translate(-50%, -50%) scale(0.7) rotate(-45deg); }
+        }
+
+        #heartContainer {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotate(-45deg);
+            z-index: 100;
+            display: none;
+            opacity: 0;
+            transition: opacity 3s ease-in-out;
+        }
+
+        .heart {
+            background-color: #e74c3c;
+            height: 400px; width: 400px;
+            position: relative;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 0 80px rgba(231, 76, 60, 0.5);
+        }
+        .heart:before, .heart:after { content: ""; background-color: #e74c3c; border-radius: 50%; height: 400px; width: 400px; position: absolute; }
+        .heart:before { top: -200px; left: 0; }
+        .heart:after { left: 200px; top: 0; }
+        
+        .heart-text {
+            color: white; transform: rotate(45deg); z-index: 101;
+            font-family: 'Great Vibes', cursive; font-size: 30pt; font-weight: 700;
+            line-height: 1.2; width: 320px; opacity: 0; transition: opacity 3s ease-in-out;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .smoke-out-heart { opacity: 0 !important; filter: blur(60px); transition: all 4s ease-in-out !important; }
+
+        h2 { font-family: 'Cinzel', serif; font-size: 22px; letter-spacing: 5px; color: #333; margin-bottom: 5px; text-transform: uppercase; }
+        .line { height: 1px; background: linear-gradient(to right, transparent, #d63384, transparent); width: 60%; margin: 15px auto 35px auto; }
+        p.hint { font-size: 12pt; line-height: 1.6; margin-bottom: 30px; color: #444; font-style: italic; }
+        p.label { font-family: 'Cinzel', serif; font-weight: 700; font-size: 9pt; letter-spacing: 4px; color: #888; margin-bottom: 25px;}
+        input { background: transparent; color: #d63384; padding: 10px; border: none; border-bottom: 2px solid #FFD1DC; font-size: 24px; width: 140px; text-align: center; outline: none; transition: 0.5s; letter-spacing: 8px; }
+        button { padding: 15px 35px; font-size: 11px; cursor: pointer; background-color: #000; color: #fff; border: none; border-radius: 50px; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; margin-top: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+    </style>
+</head>
+<body id="mainBody">
+
+  <script>
+    // HEARTS START IMMEDIATELY
+    function createFlyingHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'flying-heart';
+        heart.innerHTML = '♥'; 
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (Math.random() * 25 + 12) + 'px';
+        heart.style.animationDuration = (Math.random() * 7 + 7) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 14000);
+    }
+    setInterval(createFlyingHeart, 75); 
+  </script>
+
+  <div id="heartContainer">
+    <div class="heart" id="beatingHeart">
+        <div class="heart-text" id="wishText">
+            Happy Birthday<br>&<br>Happy Anniversary<br>Baby 💗😘✨🥳
+        </div>
+    </div>
+  </div>
+
+  <div class="container" id="mainCard">
+    <h2>Our Story Book</h2>
+    <div class="line"></div>
+    <p class="hint">"Think back to the first international cricket match we went to see together... the day you brought my birthday gift, the book that told our story. That was the day everything felt different for the very first time. You know exactly what moment I mean."</p>
+    <p class="label">THE MAGICAL MOMENT CODE ✨</p>
+    <input type="password" id="pass" placeholder="••••" maxlength="5">
+    <br><br>
+    <button onclick="checkPass()">CLICK TO SEE WHERE IT ALL BEGAN 😍</button>
+  </div>
+
+  <script>
+    window.onload = function() {
+        // HEARTS ARE ALREADY RUNNING. NOW FADE IN THE BOX SLOWLY.
+        setTimeout(() => { 
+            document.getElementById("mainCard").classList.add("magical-appear"); 
+        }, 1000); 
+    };
+
+    function checkPass() {
+      var password = document.getElementById("pass").value;
+      if(password.replace(":", "").trim() === "0533") {
+        const card = document.getElementById("mainCard");
+        const hc = document.getElementById("heartContainer");
+        const wt = document.getElementById("wishText");
+
+        card.classList.add("sparkle-out");
+
+        setTimeout(() => {
+            hc.style.display = "block";
+            hc.style.animation = "slowHeartbeat 4s infinite ease-in-out";
+            setTimeout(() => {
+                hc.style.opacity = "1";
+            }, 500);
+        }, 4000);
+
+        setTimeout(() => { wt.style.opacity = "1"; }, 7500);
+
+        setTimeout(() => { 
+            hc.classList.add("smoke-out-heart"); 
+        }, 13500);
+
+        setTimeout(() => { 
+            window.location.href = "https://drive.google.com/file/d/1Fl3k0yPUZIVyja8RIS_k-qtM0999AO5k/view?usp=drivesdk"; 
+        }, 17500);
+      } else { alert("Not quite... 🤫"); }
+    }
+  </script>
+</body>
+</html>
